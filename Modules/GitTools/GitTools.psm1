@@ -113,6 +113,9 @@ function Add-GitWorktree {
             Main repository directory: C:\source\myapp
             Worktree directory: C:\source\login
 
+        After the worktree is created, the current location is changed to the
+        new worktree directory.
+
     .PARAMETER Branch
         Branch to check out in the new worktree.
 
@@ -251,6 +254,8 @@ function Add-GitWorktree {
         }
 
         $output | Write-Verbose
+
+        Set-Location -Path $worktreePath
 
         [pscustomobject]@{
             Branch = $Branch
